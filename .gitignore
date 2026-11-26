@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+
+# Local database is generated on first run
+server/pos.db
+server/pos.db-wal
+server/pos.db-shm
+
+# Local secrets
+.env
