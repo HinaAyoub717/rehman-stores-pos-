@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rehman Stores POS — Project Documentation</title>
+<style>
+  :root {
+    --green-900: #0f3d2e;
+    --green-700: #17543f;
+    --ivory: #f7f1e1;
+    --brass: #c8932f;
+    --brass-dark: #a9791f;
+    --ink: #17201b;
+    --muted: #5c6b60;
+    --sand: #e3dcc6;
+    --sand-soft: #efe9d8;
+    --danger: #9b2c2c;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #d9d3c3;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12.6px;
+    line-height: 1.52;
+  }
+
+  .screen-note {
+    max-width: 210mm;
+    margin: 18px auto 0;
+    padding: 12px 18px;
+    background: #fff8e1;
+    border: 1px solid var(--brass);
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 18px auto;
+    padding: 16mm 16mm 15mm;
+    background: #fffdf7;
+    box-shadow: 0 10px 30px rgba(15, 61, 46, 0.18);
+    position: relative;
+  }
+
+  .page::after {
+    content: 'Rehman Stores POS — Project Documentation';
+    position: absolute;
+    left: 17mm;
+    right: 17mm;
+    bottom: 8mm;
+    padding-top: 4mm;
+    border-top: 1px solid var(--sand);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  h1, h2, h3 { font-family: var(--serif); color: var(--green-900); margin: 0; }
+  h1 { font-size: 34px; line-height: 1.15; }
+  h2 {
+    font-size: 22px;
+    margin: 0 0 4mm;
+    padding-bottom: 2.5mm;
+    border-bottom: 2px solid var(--brass);
+  }
+  h3 { font-size: 15px; margin: 5mm 0 1.6mm; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: var(--green-900); }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    background: var(--sand-soft);
+    padding: 0.4mm 1.4mm;
+    border-radius: 3px;
+    color: #29413a;
+  }
+
+  .kicker {
+    color: var(--brass-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 3mm;
+  }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(160deg, #0f3d2e 0%, #143c2f 55%, #0b2c22 100%);
+    color: var(--ivory);
+  }
+  .cover::after { display: none; }
+  .cover .mark {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    border: 2px solid var(--brass);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--brass);
+    letter-spacing: 0.03em;
+  }
+  .cover .brandrow { display: flex; align-items: center; gap: 16px; margin-bottom: 30mm; }
+  .cover .brandrow .name { font-family: var(--serif); font-size: 21px; color: var(--ivory); }
+  .cover .brandrow .tag { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #c9c2ad; }
+  .cover h1 { color: var(--ivory); font-size: 46px; margin-bottom: 4mm; }
+  .cover .subtitle { font-size: 16px; color: #d9d2bd; max-width: 135mm; }
+  .cover .rule { width: 40mm; height: 2px; background: var(--brass); margin: 10mm 0; }
+  .cover dl { display: grid; grid-template-columns: 42mm 1fr; gap: 3mm 6mm; margin: 0; font-size: 13px; }
+  .cover dt { color: #b9c6ba; text-transform: uppercase; letter-spacing: 0.1em; font-size: 10.5px; padding-top: 1mm; }
+  .cover dd { margin: 0; color: var(--ivory); }
+  .cover .footer-note {
+    position: absolute; left: 17mm; right: 17mm; bottom: 16mm;
+    border-top: 1px solid rgba(247, 241, 225, 0.22);
+    padding-top: 4mm;
+    font-size: 11px; color: #b9c6ba;
+    display: flex; justify-content: space-between;
+  }
+
+  .lead { font-size: 15px; color: #33443b; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .box {
+    border: 1px solid var(--sand);
+    background: #fffef9;
+    border-radius: 6px;
+    padding: 3.5mm 4.5mm;
+  }
+  .box h3 { margin-top: 0; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .box.brass { border-top: 3px solid var(--brass); }
+  .box.green { border-top: 3px solid var(--green-700); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.6px; line-height: 1.4; margin: 2.5mm 0 4mm; }
+  th {
+    background: var(--green-900);
+    color: var(--ivory);
+    text-align: left;
+    padding: 2mm 2.6mm;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+  }
+  td { padding: 1.8mm 2.6mm; border-bottom: 1px solid var(--sand); vertical-align: top; }
+  tr:nth-child(even) td { background: #fbf7ec; }
+  td.r, th.r { text-align: right; }
+  .mono { font-family: Consolas, 'Courier New', monospace; font-size: 11.8px; }
+
+  .toc { list-style: none; padding: 0; margin: 4mm 0 0; }
+  .toc li {
+    display: flex; align-items: baseline; gap: 3mm;
+    padding: 1.7mm 0; border-bottom: 1px dashed var(--sand);
+  }
+  .toc .num { font-family: var(--serif); color: var(--brass-dark); font-weight: 700; width: 10mm; }
+  .toc .t { flex: 1; }
+
+  .callout {
+    border-left: 4px solid var(--brass);
+    background: #fdf6e4;
+    padding: 3.5mm 5mm;
+    border-radius: 0 6px 6px 0;
+    margin: 4mm 0;
+  }
+  .callout.green { border-left-color: var(--green-700); background: #eef5ef; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .flow { display: flex; align-items: stretch; gap: 3mm; margin: 4mm 0 5mm; }
+  .flow .node {
+    flex: 1;
+    background: #fffef9;
+    border: 1px solid var(--sand);
+    border-top: 3px solid var(--brass);
+    border-radius: 6px;
+    padding: 3mm;
+    font-size: 11.4px;
+  }
+  .flow .node b { display: block; color: var(--green-900); font-size: 12.5px; margin-bottom: 1mm; }
+  .flow .arrow { align-self: center; color: var(--brass-dark); font-size: 18px; }
+
+  .shot {
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 3mm;
+    page-break-inside: avoid;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption {
+    padding: 2.2mm 3.5mm;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--sand);
+    background: #fbf7ec;
+  }
+  .shot figcaption b { color: var(--green-900); }
+
+  .badge {
+    display: inline-block;
+    padding: 0.5mm 2.4mm;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .badge.g { background: #e3efe6; color: #17543f; }
+  .badge.b { background: #f6e8c8; color: #7a5a12; }
+
+  .small { font-size: 11.5px; color: var(--muted); }
+
+  .page-break { page-break-before: always; }
+
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    html, body { background: #fff; }
+    .screen-note { display: none; }
+    .page {
+      width: 210mm;
+      min-height: 296mm;
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-of-type { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-note">
+  <strong>How to make the PDF:</strong> open this file in Chrome or Edge, press <b>Ctrl + P</b>,
+  choose <b>Save as PDF</b>, paper size <b>A4</b>, margins <b>None</b>, and tick
+  <b>Background graphics</b>. The document is already laid out page by page.
+</div>
+
+<!-- ================= COVER ================= -->
+<section class="page cover">
+  <div class="brandrow">
+    <div class="mark">RS</div>
+    <div>
+      <div class="name">Rehman Stores</div>
+      <div class="tag">POS &amp; Billing</div>
+    </div>
+  </div>
+
+  <div class="kicker">Project Documentation</div>
+  <h1>Rehman Stores POS</h1>
+  <p class="subtitle">
+    A complete point-of-sale and shop-management system for a neighbourhood general
+    store — fast billing, live stock, customer udhaar, reports and role-based access.
+  </p>
+  <div class="rule"></div>
+
+  <dl>
+    <dt>Project type</dt><dd>Full-stack web application</dd>
+    <dt>Front end</dt><dd>React 19 · React Router 7 · Vite 8</dd>
+    <dt>Back end</dt><dd>Node.js · Express 4 · SQLite (better-sqlite3)</dd>
+    <dt>Database</dt><dd>SQLite, WAL mode, foreign keys enforced</dd>
+    <dt>Authentication</dt><dd>bcrypt password hashes + JWT in an httpOnly cookie</dd>
+    <dt>Demo accounts</dt><dd>admin / admin123 &nbsp;·&nbsp; cashier / cashier123</dd>
+    <dt>Submitted by</dt><dd>Hina Ayoub</dd>
+    <dt>Date</dt><dd>26 November 2026</dd>
+  </dl>
+
+  <div class="footer-note">
+    <span>Rehman Stores POS · v1.0.0</span>
+    <span>Source in <b>Source_Code/</b></span>
+  </div>
+</section>
+
+<!-- ================= TOC + OVERVIEW ================= -->
+<section class="page">
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><span class="num">01</span><span class="t">Project overview and objectives</span></li>
+    <li><span class="num">02</span><span class="t">Requirement coverage</span></li>
+    <li><span class="num">03</span><span class="t">Architecture and data flow</span></li>
+    <li><span class="num">04</span><span class="t">Database design</span></li>
+    <li><span class="num">05</span><span class="t">Billing rules and money handling</span></li>
+    <li><span class="num">06</span><span class="t">Security and access control</span></li>
+    <li><span class="num">07</span><span class="t">Screens</span></li>
+    <li><span class="num">08</span><span class="t">API reference</span></li>
+    <li><span class="num">09</span><span class="t">Setup and run instructions</span></li>
+    <li><span class="num">10</span><span class="t">Testing performed</span></li>
+    <li><span class="num">11</span><span class="t">Limitations and future scope</span></li>
+  </ul>
+
+  <h2 style="margin-top:12mm">01 · Project overview</h2>
+  <p class="lead">
+    Rehman Stores is a small general store that bills most customers at a counter.
+    The shop needed one computer program that could bill in seconds, keep stock
+    accurate without manual registers, track which neighbours still owe money
+    (udhaar), and give the owner a daily picture of sales.
+  </p>
+  <p>
+    This project delivers exactly that, as a single application that runs on one
+    machine (or a small shop PC) and can be opened in any browser on the local
+    network. It has no paid dependencies, no cloud requirement and no real payment
+    gateway — money changes hands physically, and the software records the method.
+  </p>
+
+  <h3>Objectives</h3>
+  <ul>
+    <li><strong>Speed at the counter</strong> — search or tap a product, adjust quantity, take payment, print in one screen.</li>
+    <li><strong>Correct books</strong> — every bill is stored with the price at the moment of sale; totals follow subtotal → discount → GST.</li>
+    <li><strong>Stock that cannot go negative</strong> — the database refuses an oversell before writing anything.</li>
+    <li><strong>Udhaar that is easy to settle</strong> — balances update automatically on udhaar bills and reduce when a payment is recorded.</li>
+    <li><strong>Clear roles</strong> — the cashier sees only billing; the admin sees everything.</li>
+  </ul>
+
+</section>
+
+<!-- ================= REQUIREMENTS ================= -->
+<section class="page">
+  <h2>02 · Requirement coverage</h2>
+  <p>Every item from the brief is implemented and verified in the running app.</p>
+  <table>
+    <thead><tr><th style="width:38%">Requirement</th><th>How it is delivered</th></tr></thead>
+    <tbody>
+      <tr><td>Fast billing screen</td><td>Product grid with instant search (name/barcode), category chips, tap-to-add cart, <code>/</code> shortcut to focus search.</td></tr>
+      <tr><td>Qty change / remove / clear</td><td>+ / − controls capped at available stock, per-line Remove, Clear with confirmation.</td></tr>
+      <tr><td>Discount % and GST %</td><td>Editable fields on the bill; GST pre-fills from Settings; totals previewed live and recomputed on the server.</td></tr>
+      <tr><td>Cash / UPI / Card / Udhaar</td><td>Segmented control; udhaar requires a customer and adds to their balance.</td></tr>
+      <tr><td>Auto bill number</td><td><code>RS-YYMMDD-NNN</code>, sequential per day, unique index in SQLite.</td></tr>
+      <tr><td>Printable receipt</td><td>Dedicated receipt page and print stylesheet that prints only the paper.</td></tr>
+      <tr><td>Auto stock reduction</td><td>Applies inside the same transaction as the sale and writes a stock movement.</td></tr>
+      <tr><td>Block overselling</td><td>Server re-checks stock and returns <code>409</code>; DB also has <code>CHECK (stock &gt;= 0)</code>.</td></tr>
+      <tr><td>Low-stock warning at ≤ 5</td><td>Dashboard list, inventory filter, row highlight, stat cards.</td></tr>
+      <tr><td>Product / category / stock management</td><td>CRUD pages with guard rails, restock notes and movement history.</td></tr>
+      <tr><td>Customers with udhaar + payments</td><td>Balances, receive-payment flow (cash/UPI/card), payment history, delete blocked while owing.</td></tr>
+      <tr><td>Sales history, reports, CSV</td><td>Filters, pagination, range presets, daily/monthly tables, Excel-friendly CSV.</td></tr>
+      <tr><td>Admin and cashier roles</td><td>Server-enforced route guards and UI-level navigation filtering.</td></tr>
+      <tr><td>Completed bills not editable</td><td>No update/delete endpoints exist for sales; UI offers view/reprint only.</td></tr>
+      <tr><td>Stock never below zero</td><td>Transaction check + database constraint.</td></tr>
+      <tr><td>Passwords hashed</td><td>bcryptjs, cost 10; plain passwords are never stored or returned.</td></tr>
+      <tr><td>₹ amounts in order</td><td>Integer paise; subtotal → discount → GST → total everywhere.</td></tr>
+      <tr><td>No real payment gateway</td><td>Methods are recorded, not processed.</td></tr>
+      <tr><td>Responsive + dark mode (bonus)</td><td>CSS grid/flex breakpoints; theme toggle persisted in localStorage.</td></tr>
+      <tr><td>Exact folder structure</td><td><code>Rehman_Stores_POS_Project/Source_Code</code> and <code>/PDF</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <p><strong>Deliberate design choice.</strong> Completed bills are immutable. In a shop, a
+    "correction" is really a return or a new bill; silently editing history would make
+    daily reports untrustworthy. The system therefore stores a snapshot of product name
+    and price on each bill line.</p>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="page">
+  <h2>03 · Architecture and data flow</h2>
+  <p>
+    The system is a classic two-tier web app. A React single-page application talks to
+    an Express JSON API, which owns all business rules and the SQLite database. In
+    development Vite serves the UI and proxies <code>/api</code> to Express; in
+    production Express serves the built files and the API on one port.
+  </p>
+
+  <div class="flow">
+    <div class="node"><b>Browser</b>React pages, contexts (auth, theme, toasts), fetch wrapper with cookies.</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Express API</b>Route guards, validation helpers, services, one error handler.</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>SQLite</b>WAL mode, foreign keys on, transactions for sales/restock/payments.</div>
+  </div>
+
+  <h3>Request lifecycle for a sale</h3>
+  <ol>
+    <li>The cashier taps <strong>Complete Sale</strong>; the UI sends product IDs, quantities, discount %, GST %, payment method and optional customer.</li>
+    <li><code>requireAuth</code> validates the httpOnly JWT cookie and reloads the user row (so a disabled account fails immediately).</li>
+    <li>The route validates types and ranges, then calls <code>createSale</code>.</li>
+    <li>Inside one SQLite transaction: duplicate lines are merged, stock is checked, totals are computed from the database prices, the bill number is generated, the sale and items are inserted, stock is decremented and movements are logged.</li>
+    <li>If any check fails the transaction rolls back and the API answers <code>400</code>/<code>401</code>/<code>404</code>/<code>409</code> with a readable message.</li>
+    <li>The UI navigates to the receipt page with a success banner and refreshes stock on return.</li>
+  </ol>
+
+  <h3>Layering in the server</h3>
+  <table>
+    <thead><tr><th style="width:30%">Layer</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>routes/</code></td><td>HTTP concerns: read params, call validation, respond with JSON.</td></tr>
+      <tr><td><code>services/</code></td><td>Business rules that span tables (sale creation, bill numbers).</td></tr>
+      <tr><td><code>lib/</code></td><td>Cross-cutting helpers: auth, money, settings, validation, errors.</td></tr>
+      <tr><td><code>db.js</code></td><td>Connection, pragmas, schema, seed trigger.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Why SQLite instead of a database server</h3>
+  <ul>
+    <li>One shop, a few concurrent users — SQLite handles this comfortably.</li>
+    <li>Zero installation: the database is one file next to the server, easy to back up by copying.</li>
+    <li>Synchronous driver (<code>better-sqlite3</code>) makes transactions simple and fast for this scale.</li>
+    <li>The schema and queries are ordinary SQL, so moving to PostgreSQL later is a contained change.</li>
+  </ul>
+</section>
+
+<!-- ================= DATABASE ================= -->
+<section class="page">
+  <h2>04 · Database design</h2>
+  <p>Nine tables. Money is stored as integer paise; timestamps come from SQLite in local time.</p>
+  <table>
+    <thead><tr><th style="width:24%">Table</th><th>Key columns and rules</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td>name, username (unique), password_hash, role <code>admin|cashier</code>, is_active, created_at.</td></tr>
+      <tr><td><code>categories</code></td><td>name (unique, case-insensitive).</td></tr>
+      <tr><td><code>products</code></td><td>name, category_id, barcode, price_paise, stock <code>CHECK &gt;= 0</code>, is_active (soft delete).</td></tr>
+      <tr><td><code>customers</code></td><td>name, phone (unique), credit_balance_paise <code>CHECK &gt;= 0</code>.</td></tr>
+      <tr><td><code>sales</code></td><td>bill_no (unique), customer_id, snapshot totals, payment_method, created_by, created_at.</td></tr>
+      <tr><td><code>sale_items</code></td><td>sale_id, product_id, product_name + price snapshot, qty, line_total_paise.</td></tr>
+      <tr><td><code>stock_movements</code></td><td>product_id, change_qty, reason <code>sale|restock|adjustment|initial</code>, note, user, time.</td></tr>
+      <tr><td><code>customer_payments</code></td><td>customer_id, amount_paise &gt; 0, method <code>cash|upi|card</code>, note, user, time.</td></tr>
+      <tr><td><code>settings</code></td><td>key/value pairs: shop name, address, phone, GSTIN, default GST %, receipt footer.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Relationships</h3>
+  <ul>
+    <li><code>products.category_id → categories.id</code> (SET NULL on delete).</li>
+    <li><code>sales.customer_id → customers.id</code> (nullable: walk-in).</li>
+    <li><code>sale_items.sale_id → sales.id</code> (CASCADE).</li>
+    <li><code>stock_movements.product_id → products.id</code>; <code>customer_payments.customer_id → customers.id</code>.</li>
+  </ul>
+
+  <h3>Indexes</h3>
+  <p class="small">
+    Products by name/category/active flag, sales by created_at and payment method,
+    sale items by sale, movements by product/date, payments by customer/date. Bill
+    numbers have a unique index, which is the final safeguard against duplicates.
+  </p>
+
+  <div class="callout">
+    <p><strong>Snapshot principle.</strong> A receipt must forever show what was actually
+    sold and at what price. Renaming a product or changing its price later affects only
+    future bills, never history.</p>
+  </div>
+</section>
+
+<!-- ================= MONEY ================= -->
+<section class="page">
+  <h2>05 · Billing rules and money handling</h2>
+  <p>
+    All money is stored and transported as integer <strong>paise</strong>. Floating point
+    rupees would eventually produce a bill where the lines do not add up; integers cannot.
+  </p>
+
+  <h3>The formula</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:30%"><strong>Subtotal</strong></td><td>Σ (price × quantity) for every line</td></tr>
+      <tr><td><strong>Discount</strong></td><td>round(subtotal × discount % ÷ 100)</td></tr>
+      <tr><td><strong>Taxable</strong></td><td>subtotal − discount</td></tr>
+      <tr><td><strong>GST</strong></td><td>round(taxable × GST % ÷ 100)</td></tr>
+      <tr><td><strong>Total</strong></td><td>taxable + GST</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Worked example from testing</h3>
+  <table>
+    <thead><tr><th>Line</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Aashirvaad Atta 5kg</td><td class="r">1</td><td class="r">₹285.00</td><td class="r">₹285.00</td></tr>
+      <tr><td>Amul Butter 100g</td><td class="r">2</td><td class="r">₹58.00</td><td class="r">₹116.00</td></tr>
+      <tr><td><strong>Subtotal</strong></td><td class="r"></td><td class="r"></td><td class="r"><strong>₹401.00</strong></td></tr>
+      <tr><td>Discount 10%</td><td class="r"></td><td class="r"></td><td class="r">− ₹40.10</td></tr>
+      <tr><td>Taxable</td><td class="r"></td><td class="r"></td><td class="r">₹360.90</td></tr>
+      <tr><td>GST 5%</td><td class="r"></td><td class="r"></td><td class="r">+ ₹18.05</td></tr>
+      <tr><td><strong>Total</strong></td><td class="r"></td><td class="r"></td><td class="r"><strong>₹378.95</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="small">The UI previewed ₹378.95 and the saved bill — including the receipt — showed the same amount, because the server recomputes totals from its own prices.</p>
+
+  <h3>Stock protection</h3>
+  <ul>
+    <li>The UI disables + beyond available stock and greys out out-of-stock products.</li>
+    <li>The API re-reads stock inside the transaction and rejects the whole sale with
+        <code>409 Not enough stock for "…"</code> if anything changed.</li>
+    <li>The products table carries <code>CHECK (stock &gt;= 0)</code>; there is no code path that can write a negative number.</li>
+    <li>Low stock is defined once, server-side, at <strong>5 or fewer units</strong>.</li>
+  </ul>
+
+  <h3>Rounding</h3>
+  <p>
+    Each percentage step rounds once to the nearest paise (half up), then the next step
+    uses that rounded value. The preview and the server use the same order of operations,
+    so what the cashier sees is what gets saved.
+  </p>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section class="page">
+  <h2>06 · Security and access control</h2>
+  <div class="grid-2">
+    <div class="box brass">
+      <h3>Passwords and sessions</h3>
+      <ul>
+        <li>bcryptjs hashes with cost 10; hashes never leave the server.</li>
+        <li>Login issues a 12-hour JWT in the <code>rs_token</code> cookie.</li>
+        <li>Cookie is <code>httpOnly</code>, <code>SameSite=Lax</code>, and becomes
+            <code>Secure</code> when <code>COOKIE_SECURE=true</code>.</li>
+        <li>Login errors are generic, so usernames cannot be enumerated.</li>
+      </ul>
+    </div>
+    <div class="box brass">
+      <h3>Authorisation</h3>
+      <ul>
+        <li><code>requireAuth</code> verifies the token and reloads the user from SQLite on every request.</li>
+        <li><code>requireAdmin</code> blocks catalogue, reports, settings and user management.</li>
+        <li>Cashier routes are limited to products (read), customers (read/add), sales (create/view) and the receipt.</li>
+        <li>The UI also redirects the cashier away from admin pages, but the server is the real gate.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Guard rails in user management</h3>
+  <ul>
+    <li>You cannot demote, deactivate or delete your own account.</li>
+    <li>The last active admin cannot be demoted, deactivated or deleted.</li>
+    <li>Usernames are unique and validated; passwords must be at least 6 characters.</li>
+  </ul>
+
+  <h3>Input handling</h3>
+  <ul>
+    <li>All database access uses prepared statements (<code>better-sqlite3</code>), so values are never concatenated into SQL.</li>
+    <li>Validation helpers whitelist enum values (roles, payment methods, movement reasons) and enforce integer/ranges for money and quantity.</li>
+    <li>Request bodies are capped at 200 KB; malformed JSON gets a clean 400.</li>
+    <li>Security headers: <code>X-Content-Type-Options: nosniff</code> and <code>Referrer-Policy: same-origin</code>; <code>x-powered-by</code> is disabled.</li>
+  </ul>
+
+  <h3>Output handling</h3>
+  <ul>
+    <li>React escapes all text; no <code>dangerouslySetInnerHTML</code> anywhere.</li>
+    <li>CSV cells starting with <code>= + - @</code> are prefixed to prevent formula injection when opened in Excel.</li>
+    <li>The CSV is served with a UTF-8 BOM so ₹-derived numbers and names render correctly.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Configuration.</strong> A development fallback secret exists only so the demo runs
+    out of the box. For any real deployment set a long random <code>JWT_SECRET</code>
+    (see <code>.env.example</code>) and enable <code>COOKIE_SECURE</code> behind HTTPS.
+    No API keys or third-party credentials are used by this project.</p>
+  </div>
+</section>
+
+<!-- ================= SCREENS 1 ================= -->
+<section class="page">
+  <h2>07 · Screens</h2>
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/01-login.png" alt="Login screen" />
+      <figcaption><b>Login</b> — split brand panel, demo credentials, theme toggle.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/02-dashboard.png" alt="Dashboard" />
+      <figcaption><b>Dashboard</b> — today's numbers, 7-day chart, low stock, payment split, recent bills.</figcaption>
+    </figure>
+  </div>
+  <figure class="shot">
+    <img src="screenshots/03-new-sale.png" alt="New sale" />
+    <figcaption><b>New Sale</b> — product grid with search and categories; cart with quantity controls, discount, GST, payment method and live totals.</figcaption>
+  </figure>
+</section>
+
+<section class="page">
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/11-receipt.png" alt="Receipt" />
+      <figcaption><b>Receipt</b> — shop details, bill number, line items, the subtotal–discount–GST–total block, cashier and payment method.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/04-products.png" alt="Products" />
+      <figcaption><b>Products</b> — search, category filter, low-stock filter, edit and soft delete.</figcaption>
+    </figure>
+  </div>
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/05-inventory.png" alt="Inventory" />
+      <figcaption><b>Inventory</b> — stock value, low-stock count, restock and movement history.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/06-customers.png" alt="Customers" />
+      <figcaption><b>Customers &amp; Udhaar</b> — balances, receive payment, payment history.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page">
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/07-sales-history.png" alt="Sales history" />
+      <figcaption><b>Sales History</b> — date range, payment filter, search, totals, pagination.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/10-users.png" alt="Users" />
+      <figcaption><b>Users</b> — admin and cashier accounts with guard rails.</figcaption>
+    </figure>
+  </div>
+  <figure class="shot">
+    <img src="screenshots/09-settings.png" alt="Settings" />
+    <figcaption><b>Settings</b> — shop identity, GST default and receipt footer with a live preview.</figcaption>
+  </figure>
+</section>
+
+<section class="page">
+  <h2>Bonus: dark mode and responsive layout</h2>
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/13-dashboard-dark.png" alt="Dashboard in dark mode" />
+      <figcaption><b>Dark mode</b> — the same design tokens, switched with one attribute and remembered.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/14-new-sale-dark.png" alt="New sale in dark mode" />
+      <figcaption><b>New Sale, dark</b> — brass action buttons remain readable.</figcaption>
+    </figure>
+  </div>
+  <div class="grid-2">
+    <figure class="shot">
+      <img src="screenshots/15-new-sale-mobile.png" alt="New sale on a phone" />
+      <figcaption><b>Phone</b> — product grid collapses to two columns, cart follows the grid.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="screenshots/16-dashboard-mobile.png" alt="Dashboard on a phone" />
+      <figcaption><b>Phone dashboard</b> — sidebar becomes a drawer, cards stack.</figcaption>
+    </figure>
+  </div>
+  <p class="small">
+    A full-page <b>Reports</b> capture lives at <code>screenshots/08-reports.png</code>, and the 404
+    page at <code>screenshots/12-not-found.png</code>.
+  </p>
+</section>
+
+<!-- ================= API ================= -->
+<section class="page">
+  <h2>08 · API reference</h2>
+  <p class="small">All responses are JSON. Errors use <code>{ "message": "…" }</code> with 400 / 401 / 403 / 404 / 409 / 500.</p>
+  <table>
+    <thead><tr><th style="width:34%">Method and path</th><th style="width:14%">Access</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">POST /api/auth/login</td><td>Public</td><td>Sign in, set session cookie</td></tr>
+      <tr><td class="mono">GET /api/auth/me</td><td>Public</td><td>Current user or 401</td></tr>
+      <tr><td class="mono">POST /api/auth/logout</td><td>Public</td><td>Clear cookie</td></tr>
+      <tr><td class="mono">GET /api/public/shop</td><td>Public</td><td>Shop details + default GST for receipts and billing</td></tr>
+      <tr><td class="mono">GET /api/dashboard</td><td>Admin</td><td>Today's stats, 7 days, low stock, recent sales</td></tr>
+      <tr><td class="mono">GET /api/products</td><td>Auth</td><td>Search, category and low-stock filters</td></tr>
+      <tr><td class="mono">POST /api/products</td><td>Admin</td><td>Create product + opening stock movement</td></tr>
+      <tr><td class="mono">PUT /api/products/:id</td><td>Admin</td><td>Update; stock deltas logged as adjustments</td></tr>
+      <tr><td class="mono">DELETE /api/products/:id</td><td>Admin</td><td>Soft delete</td></tr>
+      <tr><td class="mono">GET /api/categories</td><td>Auth</td><td>List with product counts</td></tr>
+      <tr><td class="mono">POST · PUT · DELETE /api/categories</td><td>Admin</td><td>Category management; delete blocked while in use</td></tr>
+      <tr><td class="mono">GET /api/inventory</td><td>Admin</td><td>Stock list, summary, low filter</td></tr>
+      <tr><td class="mono">POST /api/inventory/:id/restock</td><td>Admin</td><td>Add stock in a transaction</td></tr>
+      <tr><td class="mono">GET /api/inventory/:id/movements</td><td>Admin</td><td>Last 20 stock movements</td></tr>
+      <tr><td class="mono">GET · POST /api/customers</td><td>Auth</td><td>Search/list and add customer</td></tr>
+      <tr><td class="mono">PUT · DELETE /api/customers/:id</td><td>Admin</td><td>Edit; delete blocked if udhaar remains</td></tr>
+      <tr><td class="mono">GET · POST /api/customers/:id/payments</td><td>Admin</td><td>Payment history / record a payment</td></tr>
+      <tr><td class="mono">POST /api/sales</td><td>Auth</td><td>Create a bill (transactional)</td></tr>
+      <tr><td class="mono">GET /api/sales</td><td>Admin</td><td>History with filters and pagination</td></tr>
+      <tr><td class="mono">GET /api/sales/:id</td><td>Auth</td><td>One bill with items</td></tr>
+      <tr><td class="mono">GET /api/reports/overview</td><td>Admin</td><td>Summary, daily, monthly, top items, payments</td></tr>
+      <tr><td class="mono">GET /api/reports/sales.csv</td><td>Admin</td><td>CSV export (BOM, formula-safe)</td></tr>
+      <tr><td class="mono">GET · PUT /api/settings</td><td>Admin</td><td>Shop settings</td></tr>
+      <tr><td class="mono">GET · POST · PUT · DELETE /api/users</td><td>Admin</td><td>User management with guard rails</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section class="page">
+  <h2>09 · Setup and run instructions</h2>
+  <p><strong>Requirements:</strong> Node.js 20+ (developed on Node 24) and npm.</p>
+
+  <h3>Development</h3>
+  <pre class="mono" style="background:#f3eedd;padding:4mm;border-radius:6px;white-space:pre-wrap">cd Rehman_Stores_POS_Project/Source_Code
+npm install
+npm run dev</pre>
+  <ul>
+    <li>UI: <code>http://localhost:5173</code></li>
+    <li>API: <code>http://localhost:4000</code> (Vite proxies <code>/api</code>)</li>
+    <li>First start creates and seeds <code>server/pos.db</code>.</li>
+  </ul>
+
+  <h3>Production-style run (single port)</h3>
+  <pre class="mono" style="background:#f3eedd;padding:4mm;border-radius:6px;white-space:pre-wrap">npm run build
+npm start
+# open http://localhost:4000</pre>
+
+  <h3>Demo data reset</h3>
+  <pre class="mono" style="background:#f3eedd;padding:4mm;border-radius:6px;white-space:pre-wrap"># stop the server first
+npm run db:reset
+npm run dev</pre>
+
+  <h3>Environment variables (optional)</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">PORT</td><td>4000</td><td>API/static port</td></tr>
+      <tr><td class="mono">JWT_SECRET</td><td>dev fallback</td><td>Set a long random value in production</td></tr>
+      <tr><td class="mono">COOKIE_SECURE</td><td>false</td><td>true behind HTTPS</td></tr>
+      <tr><td class="mono">DB_FILE</td><td>server/pos.db</td><td>Custom database path</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Demo data included</h3>
+  <ul>
+    <li>6 categories and 27 realistic grocery products (prices ₹10–₹285).</li>
+    <li>4 customers, two of them with existing udhaar balances.</li>
+    <li>About three weeks of bills created through the real checkout service, mixed payment methods.</li>
+    <li>Five products intentionally at or below the low-stock threshold, including one out of stock.</li>
+    <li>Two accounts: <code>admin / admin123</code> and <code>cashier / cashier123</code>.</li>
+  </ul>
+
+  <p class="small"><strong>No API keys.</strong> The project has no third-party services, no payment
+  gateway credentials and no external API keys. Everything runs locally.</p>
+</section>
+
+<!-- ================= TESTING ================= -->
+<section class="page">
+  <h2>10 · Testing performed</h2>
+  <p>Manual end-to-end testing in the browser, plus API checks with HTTP calls against the running server.</p>
+  <table>
+    <thead><tr><th style="width:44%">Scenario</th><th style="width:12%">Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Admin login, land on Dashboard</td><td><span class="badge g">PASS</span></td><td>Session cookie set, dashboard loads today's numbers.</td></tr>
+      <tr><td>Cashier login, land on New Sale</td><td><span class="badge g">PASS</span></td><td>Sidebar shows only New Sale.</td></tr>
+      <tr><td>Cashier opens /dashboard, /users, /reports</td><td><span class="badge g">PASS</span></td><td>Redirected back to /sale; API answers 403.</td></tr>
+      <tr><td>Add products, change quantity, 10% discount, UPI</td><td><span class="badge g">PASS</span></td><td>₹401.00 → −₹40.10 → +₹18.05 → ₹378.95 saved and printed.</td></tr>
+      <tr><td>Stock update after sale</td><td><span class="badge g">PASS</span></td><td>Atta 43→42, Butter 3→1; movements recorded.</td></tr>
+      <tr><td>Overselling blocked</td><td><span class="badge g">PASS</span></td><td>API returns 409 with a readable message; cart caps at stock.</td></tr>
+      <tr><td>Udhaar sale adds to customer balance</td><td><span class="badge g">PASS</span></td><td>₹311.51 + ₹47.25 = ₹358.76.</td></tr>
+      <tr><td>Receive payment reduces balance</td><td><span class="badge g">PASS</span></td><td>₹306.99 − ₹100.00 = ₹206.99, payment logged.</td></tr>
+      <tr><td>Restock with note</td><td><span class="badge g">PASS</span></td><td>Units 822→846, low-stock count 5→4.</td></tr>
+      <tr><td>Product create and soft delete</td><td><span class="badge g">PASS</span></td><td>₹12.50 stored as 1250 paise; deleted product leaves history intact.</td></tr>
+      <tr><td>User create and delete</td><td><span class="badge g">PASS</span></td><td>Cashier account created and removed; self-delete disabled.</td></tr>
+      <tr><td>Sales history and reports</td><td><span class="badge g">PASS</span></td><td>60 bills, ₹33,307.73; daily 21 rows, monthly 12, top 10.</td></tr>
+      <tr><td>CSV export</td><td><span class="badge g">PASS</span></td><td>UTF-8 BOM present, correct header and rows.</td></tr>
+      <tr><td>Receipt for cashier</td><td><span class="badge g">PASS</span></td><td>Uses the public shop endpoint; no admin access needed.</td></tr>
+      <tr><td>Dark mode and phone layout</td><td><span class="badge g">PASS</span></td><td>Theme persists; no horizontal overflow at 390 px.</td></tr>
+      <tr><td>Unknown URL</td><td><span class="badge g">PASS</span></td><td>Custom 404 page with links back.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">
+    During testing one real defect was found and fixed: in dark mode, link-styled brass
+    buttons inherited the brass link colour and became invisible. The global link rule was
+    narrowed to <code>a:not(.btn)</code>, and the button text returned.
+  </p>
+</section>
+
+<!-- ================= LIMITATIONS ================= -->
+<section class="page">
+  <h2>11 · Limitations and future scope</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h3>By design</h3>
+      <ul>
+        <li>No real payment gateway; methods are recorded only.</li>
+        <li>Completed bills are immutable — no edit, no delete.</li>
+        <li>Single shop, single database, no tenant isolation.</li>
+        <li>Udhaar has no due dates or reminders.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Reasonable next steps</h3>
+      <ul>
+        <li>Purchase/stock-in invoices from suppliers.</li>
+        <li>Returns and exchanges against an old bill.</li>
+        <li>Thermal printer integration (58/80 mm).</li>
+        <li>WhatsApp receipt sharing and udhaar reminders.</li>
+        <li>Automatic daily backup of the SQLite file.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>What was learned</h3>
+  <ul>
+    <li>Money belongs in integers; the whole billing module became simpler once paise was the unit.</li>
+    <li>Business rules belong on the server. The stock check had to run inside the sale transaction, not in the UI.</li>
+    <li>Snapshots (product name and price on the sale line) are what make historical reports trustworthy.</li>
+    <li>One design-token file for colours and spacing made dark mode and responsiveness a small, contained change.</li>
+    <li>Permission checks must be centralised; duplicating them per screen invites mistakes.</li>
+  </ul>
+
+  <div class="callout green">
+    <p><strong>Demo credentials again:</strong> admin / admin123 &nbsp;·&nbsp; cashier / cashier123.
+    The database is created and seeded automatically on first run, so the project can be
+    evaluated immediately after <code>npm install</code> and <code>npm run dev</code>.</p>
+  </div>
+</section>
+
+</body>
+</html>
