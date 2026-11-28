@@ -1,5 +1,7 @@
 # Rehman Stores POS
 
+**Author:** Hina Ayoub (Full-Stack Developer)
+
 A complete, single-shop Point of Sale system for a neighbourhood general store:
 fast billing, live stock control, customer credit (udhaar), sales reporting and
 role-based access for an owner/admin and cashiers.
