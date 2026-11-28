@@ -166,8 +166,6 @@ npm run dev        # next start re-creates + re-seeds
   the exact demo data).
 - Never include a real `.env` or any secret. No API keys exist in this project.
 
----
-
 ## 5. Environment variables (all optional)
 
 Copy `.env.example` to `.env` (or set them in your shell). Node's `--env-file`
